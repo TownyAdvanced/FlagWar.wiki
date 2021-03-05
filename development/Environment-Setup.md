@@ -1,32 +1,60 @@
-> **This Document is a STUB**
->
-> This document may contain incomplete or false information.
+> **This Document is a Work-In-Progress**
+> Portions of it may be out of date with the development cycle or simply innacurate.
 
-## Getting Started
+# Getting Started
 
-### Minimum Requirements
+## Minimum Requirements
 
-FlagWar requires only two things to be built:
-- Apache Maven, for managing builds and checking code compliance
-- A Java Development Kit (JDK) for Java 8+
+Base requirements:
+- [Apache Maven][maven], for managing builds, grabbing dependencies, and checking code compliance.
+- A [Java Development Kit][jdk], capable of targeting Java 8. (JDK 8 & 11 recommended for LTS)
+- An active internet connection, for dynamically downloading dependencies for the first time. (Data rates may apply.)
 
-Note, both of these _may_ be provided by your IDE. IntelliJ for example ships with Apache Maven 3, and has the option to grab from a list of available JDKs. Eclipse by comparision also provides integration for Maven via [M2Eclipse][m2e], though Maven is not bundled with the integration.
+[maven]: https://maven.apache.org "Apache Maven software project management and comprehension tool."
+[jdk]: https://jdk.java.net "Java Development Kit builds, from Oracle"
 
-Don't have a JDK or Maven installed, and using an IDE that doesn't include either? Time to grab them! See either [Manual Setup on Windows](#Manual-Setup-on-Windows) or [use SDKMAN!](#Using-SDKMAN!).
+Note, both of these _may_ be provided by your IDE.
+
+IntelliJ for example ships with Maven, and has the option to grab from a list of available JDKs.
+
+<details>
+  <summary>Downloading a JDK through IntelliJ</summary>
+
+  Open `Project Structure` from the `File` menu.
+
+  ![Step 1](/development/pictures/intellij-jdk-1.png)
+    
+  Navigate to `Platform Settings` / `SDKs`, select the `+` icon at the top and choose `Download JDK...`
+
+  ![Step 2](/development/pictures/intellij-jdk-2.png)
+    
+  Select your Version and Vendor, then click Download
+
+  ![Step 2](/development/pictures/intellij-jdk-3.png)
+
+</details>
+
+-------
+
+Eclipse by comparision also provides integration for Maven via [M2Eclipse][m2e], though Maven is not bundled with the integration.
+
+Don't have a JDK or Maven installed, and using an IDE that doesn't include either? Time to grab them! See either [Manual Setup](#Manual-Setup) or [use SDKMAN!](#Using-SDKMAN!).
 
 
-#### Manual Setup on Windows
-##### Apache Maven
-<!--TODO: Needs work.-->
+### Manual Setup
+#### Apache Maven Installation 
 
-##### Oracle OpenJDK
-<!-- -->
+See the official [Maven Installation Guide](https://maven.apache.org/install.html).
 
-#### Manual Setup on Ubuntu LTS
+#### OpenJDK Installation
 
-#### Manual Setup on Enterprise Linux (RedHat / CentOS / RockyLinux)
+Due to the different vendors available, we recommend consulting vendor-specific documentation. Vendors may provide archives (`.zip`/`.tar`/etc), installer files, or both.
 
-#### Using SDKMAN!
+- [AdoptOpenJDK (Eclipse Adoptium)](https://adoptopenjdk.net/installation.html)
+- [Amazon Corretto 11](https://docs.aws.amazon.com/corretto/latest/corretto-11-ug/what-is-corretto-11.html)
+- [Oracle OpenJDK](https://openjdk.java.net/install/)
+
+### Using SDKMAN!
 You might check out the [SDKMAN!][sdkman] project, which can be used to manage both. See [SDKMAN! Installation][sdk-inst] if that's the route you want to take.
 
 For convenience's sake, the following shell commands should be all you need for a usable environment after installation.
@@ -34,7 +62,6 @@ For convenience's sake, the following shell commands should be all you need for 
 ```bash
 # For specific JDK distributions, see https://sdkman.io/jdks
 sdk install java
-
 
 # Installs Apache Maven
 sdk install maven
@@ -44,7 +71,7 @@ sdk install maven
 [sdkman]: https://sdkman.io/ "SDKMAN! The Software Development Kit Manager"
 
 
-### Additional Tools
+## Additional Tools
 
 The Following tools are not _strictly_ necessary, but they do provide good workflow improvements, or may help you spot mistakes early on.
 - An Integrated Development Environment (IDE) such as [Eclipse][ide-eclipse] or [IntelliJ IDEA][ide-intellij]
