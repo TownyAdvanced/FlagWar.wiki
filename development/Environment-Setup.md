@@ -45,7 +45,7 @@ It can be used to manage both your Java and Maven installations, as well as othe
 See [SDKMAN! Installation][sdk-inst] to install it on your system.
 
 For convenience's sake, the following shell commands should be all you need for a usable environment after SKDMAN!'s
-installation.
+installation. You will still need to download `git` manually or through a traditional package manager.
 
 ```bash
 # Show available Java distributions
@@ -93,7 +93,7 @@ AppStore. (As far as I know, anyways.)
   - Java: See the Arch Wiki [Java](https://wiki.archlinux.org/title/Java) page
   - Maven: `maven`
   
-- Debian (Sid), Ubuntu 20.04 / 21.04, or derivitive of either
+- Debian (Sid), Ubuntu 20.04 / 21.04, or derivative of either
   - Use `sudo apt install {package}`
   - Java: `openjdk-16-jdk` or `openjdk-16-headless`
   - Maven: `maven`
