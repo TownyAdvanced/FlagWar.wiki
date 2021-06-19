@@ -1,96 +1,180 @@
-> **This Document is a Work-In-Progress**
-> Portions of it may be out of date with the development cycle or simply innacurate.
+# Setting up your environment for development
 
-# Getting Started
+This page covers installing necessary software packages for
+building FlagWar from source, either for testing or development.
+It also covers some additional tools to make development a little easier.
+
+## Contents
+- [Minimum Requirements](#Minimum-Requirements)
+  - [Using _SDKMAN!_](#Using-SDKMAN!) (Recommended)
+  - [Traditonal Package Managers](#Traditional-Package-Managers)
+    - [Linux](#Linux-Packages)
+    - [Windows](#Microsoft-Windows)
+    - [macOS](#Apple-macOS)
+  - [Manual Setup](#Manual-Setup)
+
+- [Additional Tools](#Additional-Tools)
 
 ## Minimum Requirements
 
-Base requirements:
-- [Apache Maven][maven], for managing builds, grabbing dependencies, and checking code compliance.
-- A [Java Development Kit][jdk], capable of targeting Java 8. (JDK 8 & 11 recommended for LTS)
-- An active internet connection, for dynamically downloading dependencies for the first time. (Data rates may apply.)
+The following software is required to clone and build FlagWar. An active internet connection is also required for
+grabbing build dependencies and fetching changes from version control.
+
+- [Apache Maven 3][maven], our current build tool of choice.
+- A [Java Development Kit][jdk] for Java 16, or greater.
+  - Viable distributions: Adoptium (formerly AdoptOpenJDK), Amazon Corretto, Microsoft OpenJDK, Oracle OpenJDK
+  - Minecraft-Native Java: Microsoft OpenJDK 16 (MC 1.17+), Oracle Java SE 1.8 (MC < 1.16.5)
+- The [Git version control software](https://git-scm.com/downloads)
+
+See [Aditional Tools](#Additional-Tools) for more software recommendations.
 
 [maven]: https://maven.apache.org "Apache Maven software project management and comprehension tool."
 [jdk]: https://jdk.java.net "Java Development Kit builds, from Oracle"
 
-Note, both of these _may_ be provided by your IDE.
+Note that both Maven and a JDK _may_ be provided, or be retrievable, by your IDE. Check your documentation, or use a
+search engine to find out.
 
-IntelliJ for example ships with Maven, and has the option to grab from a list of available JDKs.
+Don't have a JDK or Maven installed, and using an IDE that doesn't include either? Time to grab them!
 
-<details>
-  <summary>Downloading a JDK through IntelliJ</summary>
+### Using SDKMAN!
 
-  Open `Project Structure` from the `File` menu.
+We recommend using [SDKMAN!][sdkman], a 3rd-party package manager, for aquiring development-related software.
+It runs on most Unix-like environments, such as Linux, FreeBSD, Solaris, and macOS. It even runs on Cygwin, and WSL2.
 
-  ![Step 1](/development/pictures/intellij-jdk-1.png)
-    
-  Navigate to `Platform Settings` / `SDKs`, select the `+` icon at the top and choose `Download JDK...`
+It can be used to manage both your Java and Maven installations, as well as other development tools.
+See [SDKMAN! Installation][sdk-inst] to install it on your system.
 
-  ![Step 2](/development/pictures/intellij-jdk-2.png)
-    
-  Select your Version and Vendor, then click Download
+For convenience's sake, the following shell commands should be all you need for a usable environment after SKDMAN!'s
+installation.
 
-  ![Step 2](/development/pictures/intellij-jdk-3.png)
+```bash
+# Show available Java distributions
+sdk list java 
 
-</details>
+# Install a specific Java distribution (examples, may be out of date)
+sdk install java 16.0.1.hs-adpt   ## Installs Adoptium/AdoptOpenJDK 16 for the HotSpot VM
+sdk install java 16.0.1.9.1-amzn  ## Installs Amazon's Corretto 16
+sdk install java 16.0.1.9.1-ms    ## Installs Microsoft's OpenJDK build (Minecraft-native)
+sdk install java 16.0.1-open      ## Installs Oracle OpenJDK 16 from Java.net
 
--------
-
-Eclipse by comparision also provides integration for Maven via [M2Eclipse][m2e], though Maven is not bundled with the integration.
-
-Don't have a JDK or Maven installed, and using an IDE that doesn't include either? Time to grab them! See either [Manual Setup](#Manual-Setup) or [use SDKMAN!](#Using-SDKMAN!).
+# You can install multiple java distributions. To switch to a specific one for your environment, use...
+sdk java use [version]            ## Useful for switching between vendors and/or versions
 
 
+# Installs Apache Maven
+sdk install maven 3.8.1
+```
+
+> Note! Do not use the `alternatives` maven profile if using any _SDKMAN!_ retrieved distributions.
+> It's not necessary, and can break the `javadoc` profile.
+
+[sdk-inst]: https://sdkman.io/install "Installation - SDKMAN!"
+[m2e]: https://www.eclipse.org/m2e/ "M2Eclipse"
+[sdkman]: https://sdkman.io/ "SDKMAN! The Software Development Kit Manager"
+
+
+### Traditional Package Managers
+
+Don't want to use _SDKMAN!_? The traditional package managers work just as well.
+
+Traditional package managers are great for grabbing things, and keeping them up-to-date (usually).
+
+They are also somewhat of a newer concept for Windows, and macOS doesn't have a native package manager aside from the
+AppStore. (As far as I know, anyways.)
+
+#### Linux Packages
+
+- Snapcraft (Snap Packages)
+  - OpenJDK: https://snapcraft.io/openjdk
+  - Maven: Unavailable, find different source
+  
+- Arch
+  - Use `sudo pacman -S {package}`, or build from the Arch User Repository (AUR)
+  - Java: See the Arch Wiki [Java](https://wiki.archlinux.org/title/Java) page
+  - Maven: `maven`
+  
+- Debian (Sid), Ubuntu 20.04 / 21.04, or derivitive of either
+  - Use `sudo apt install {package}`
+  - Java: `openjdk-16-jdk` or `openjdk-16-headless`
+  - Maven: `maven`
+  
+- Fedora, Fedora EPEL (RedHat, CentOS)
+  - Use `sudo dnf install {package}`
+  - Java: `java-latest-openjdk-devel`
+  - maven: `maven`
+  
+- OpenSUSE Tumbleweed 
+  - Use `sudo zypper install {package}`
+  - Java: `java-16-openjdk` (Not available on OpenSUSE Leap 15.3)
+  - maven: `maven`
+  
+#### Microsoft Windows
+
+- Windows Package Manager (winget) - Official package manager for Windows 10
+  - Use `winget install {package}` (as administrator?)
+  - Java: `Microsoft.OpenJDK.16`
+  - Maven: N/A - Install manually or with Chocolatey
+  
+- Chocolatey - An unofficial community-made package manager for Windows
+  - Use `choco install {package}`
+  - Java: `openjdk`, `adoptopenjdk16`, `zulu16`
+  - maven: `maven`
+  
+#### Apple macOS
+
+- Homebrew - Unofficial community-made package manager for macOS and Linux.
+  - Use `brew install {package}@{ver}`
+  - Java: `openjdk@16`
+  - Maven: `maven@3.8`
+  
 ### Manual Setup
+
+Sometimes, you can't find the package you were looking for. Or you may not have access to a package repository. In these
+cases, installing manually may be required. Please remember to consult the documentation when installing manually.
+
 #### Apache Maven Installation 
 
 See the official [Maven Installation Guide](https://maven.apache.org/install.html).
 
 #### OpenJDK Installation
 
-Due to the different vendors available, we recommend consulting vendor-specific documentation. Vendors may provide archives (`.zip`/`.tar`/etc), installer files, or both.
+Due to the different vendors available, we recommend consulting vendor-specific documentation.
+Vendors may provide archives (`.zip`/`.tar`/etc), installer files, or both.
 
-- [AdoptOpenJDK (Eclipse Adoptium)](https://adoptopenjdk.net/installation.html)
-- [Amazon Corretto 11](https://docs.aws.amazon.com/corretto/latest/corretto-11-ug/what-is-corretto-11.html)
-- [Oracle OpenJDK](https://openjdk.java.net/install/)
+- [Eclipse Adoptium (formerly AdoptOpenJDK)](https://adoptium.net/?variant=openjdk16&jvmVariant=hotspot)
+- [Amazon Corretto 16](https://docs.aws.amazon.com/corretto/latest/corretto-16-ug/what-is-corretto-16.html)
+- [Microsoft OpenJDK](https://www.microsoft.com/openjdk)
+- [Oracle OpenJDK (Java.net)](https://openjdk.java.net/install/)
 
-### Using SDKMAN!
-You might check out the [SDKMAN!][sdkman] project, which can be used to manage both. See [SDKMAN! Installation][sdk-inst] if that's the route you want to take.
-
-For convenience's sake, the following shell commands should be all you need for a usable environment after installation.
-
-```bash
-# For specific JDK distributions, see https://sdkman.io/jdks
-sdk install java
-
-# Installs Apache Maven
-sdk install maven
-```
-[sdk-inst]: https://sdkman.io/install "Installation - SDKMAN!"
-[m2e]: https://www.eclipse.org/m2e/ "M2Eclipse"
-[sdkman]: https://sdkman.io/ "SDKMAN! The Software Development Kit Manager"
 
 
 ## Additional Tools
 
-The Following tools are not _strictly_ necessary, but they do provide good workflow improvements, or may help you spot mistakes early on.
+The following tools are not _strictly_ necessary, but they do provide good workflow improvements, or may help you spot
+mistakes early on.
 - An Integrated Development Environment (IDE) such as [Eclipse][ide-eclipse] or [IntelliJ IDEA][ide-intellij]
 
-- A Markdown (aware) editor, such as Atom Editor, Visual Studio Code, or your IDE; for writing documentation. All markdown should adhere to the [GitHub Flavored Markdown (GFM) Specification][gfm].
+- A Markdown-capable editor, such as GitHub's Atom Editor or Microsoft's Visual Studio Code for writing documentation.
+  - All markdown should adhere to the [GitHub Flavored Markdown (GFM) Specification][gfm].
+  
+- A [Checkstyle][checkstyle] plugin for your IDE
+  - Bad checkstyle compliance results in failed builds.
 
 - An [EditorConfig][editorconfig] plugin for your IDE
-    - See [here][editorconfig-included] for IDEs with built-in support
-    - See [here][editorconfig-plugin] for IDEs supported via plugins
+  - See [here][editorconfig-included] for IDEs with built-in support
+  - See [here][editorconfig-plugin] for IDEs supported via plugins
 
-- [SpotBugs][spotbugs] - A static code analysis platform for finding bugs, dodgy code, and breaks in standard code conventions.
-    - [IntelliJ Plugin][spotbugs-intellij]
-    - [Eclipse Plugin][spotbugs-eclipse]
-    - [Standalone GUI][spotbugs-gui]
+- [SpotBugs][spotbugs] (or FindBugs), standalone or plugin.
+  - A static code analysis platform for finding bugs, dodgy code, and breaks in standard code conventions.
+  - [IntelliJ Plugin][spotbugs-intellij]
+  - [Eclipse Plugin][spotbugs-eclipse]
+  - [Standalone GUI][spotbugs-gui]
 
-- [SonarLint][sonarlint] - A static code analysis tool focused on code smells, with some overlap with SpotBugs. Integrates well with SonarQube for multiple-developer projects.
-    - [IntelliJ Plugin][sonarlint-intellij]
-    - [Eclipse Plugin][sonarlint-eclipse]
+- [SonarLint][sonarlint]; Static code analysis tool focused on code smells.
+  - [IntelliJ Plugin][sonarlint-intellij]
+  - [Eclipse Plugin][sonarlint-eclipse]
 
+[checkstyle]: https://checkstyle.sourceforge.io/ "Checkstyle Homepage"
 [gfm]: https://github.github.com/gfm/ "GitHub Flavored Markdown Spec"
 [ide-eclipse]: https://www.eclipse.org/eclipseide/ "Eclipse IDE | The Eclipse Foundation"
 [ide-intellij]: https://www.jetbrains.com/idea/ "IntelliJ IDEA: The Capable & Ergonomic IDE for JVM"
