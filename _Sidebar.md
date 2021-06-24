@@ -5,5 +5,7 @@
 
 ### Development
 - [**Environment Setup**][env-setup]
+- [**Adding FlagWar to Your Project**][dep-setup]
 
 [env-setup]: https://github.com/TownyAdvanced/FlagWar/wiki/Environment-Setup "Environment Setup"
+[dep-setup]: https://github.com/TownyAdvanced/FlagWar/wiki/Adding-FlagWar-to-Your-Project "Adding FlagWar to Your Project"
