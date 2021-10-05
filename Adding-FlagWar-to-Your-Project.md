@@ -2,22 +2,23 @@
 
 [![](https://jitpack.io/v/TownyAdvanced/FlagWar.svg)](https://jitpack.io/#TownyAdvanced/FlagWar)
 
-FlagWar uses [JitPack][jitpack] for distribution. Adding FlagWar to your project is therefor fairly easy,
-so long as you are using a build tool like [Apache Maven][maven] or [Gradle][gradle].
+FlagWar uses [JitPack][jitpack] for distribution. Adding FlagWar to your project is therefor fairly easy, so long as you are using a build tool like [Apache Maven][maven] or [Gradle][gradle].
 
 Unlike Towny, FlagWar is _not_ distributed over GitHub Packages. If you need an alternative repository, we recommend building directly to your local Maven repository (`~/.m2/repository/`) by cloning with git, then using the `mvn install -P javadocs` command.
 
 ## plugin.yml
 
-Remember to add FlagWar to your Plugin's `plugin.yml` file. We recommend using the `softdepend` section.
+Remember to add FlagWar to your Plugin's `plugin.yml` file.
 
 ```yaml
-softdepend: [otherSoftDependencies, FlagWar]
+depend: [otherPlugins, FlagWar]
+# or, if FlagWar is not critical for your plugin...
+softdepend: [otherPlugins, FlagWar]
 ```
 
 ## Maven
 
-Add the JitPack repository. Maven's not picky on the order.
+Add the JitPack repository. Maven is not picky on the order.
 
 ```xml
 <repositories>
@@ -28,14 +29,14 @@ Add the JitPack repository. Maven's not picky on the order.
 </repositories>
 ```
 
-Add the FlagWar Dependency.
+Add the FlagWar Dependency (Use the latest supported version, if possible).
 
 ```xml
 <dependencies>
     <dependency>
         <groupId>com.github.TownyAdvanced</groupId>
         <artifactId>FlagWar</artifactId>
-        <version>0.2.0-devel</version>
+        <version>0.5.0</version>
         <scope>provided</scope>
     </dependency>
 </dependencies

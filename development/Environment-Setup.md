@@ -1,8 +1,8 @@
 # Setting up your environment for development
 
-This page covers installing necessary software packages for
-building FlagWar from source, either for testing or development.
-It also covers some additional tools to make development a little easier.
+This page covers installing necessary software packages for building FlagWar from source, either for testing or development. While you can use self-compiled binaries in production, we highly caution against that practice.
+
+This page also covers some additional tools to make development a little easier, but ultimately they are optional.
 
 ## Contents
 - [Minimum Requirements](#Minimum-Requirements)
@@ -17,48 +17,41 @@ It also covers some additional tools to make development a little easier.
 
 ## Minimum Requirements
 
-The following software is required to clone and build FlagWar. An active internet connection is also required for
-grabbing build dependencies and fetching changes from version control.
+The following software is required to clone and build FlagWar. An active internet connection is also required for grabbing build dependencies and fetching changes from version control.
 
-- [Apache Maven 3][maven], our current build tool of choice.
-- A [Java Development Kit][jdk] for Java 16, or greater.
-  - Viable distributions: Adoptium (formerly AdoptOpenJDK), Amazon Corretto, Microsoft OpenJDK, Oracle OpenJDK
-  - Minecraft-Native Java: Microsoft OpenJDK 16 (MC 1.17+), Oracle Java SE 1.8 (MC < 1.16.5)
-- The [Git version control software](https://git-scm.com/downloads)
+- [Apache Maven 3][maven], for building and managing dependencies.
+- A [Java Development Kit][wiki-jdk] for Java 17\*
+  - ([Eclipse Temurin (Adoptium)](https://adoptium.net), [Oracle JDK&tm;](https://oracle.com/java/technologies/downloads), [Oracle OpenJDK builds][oracle-openjdk], or [Microsoft's OpenJDK builds](https://www.microsoft.com/openjdk) are all good options.
+- [Git](https://git-scm.com/downloads), for contributing and fetching updates.
 
-See [Aditional Tools](#Additional-Tools) for more software recommendations.
+See [Aditional Tools](#Additional-Tools) for more recommendations.
 
-[maven]: https://maven.apache.org "Apache Maven software project management and comprehension tool."
-[jdk]: https://jdk.java.net "Java Development Kit builds, from Oracle"
+\* Java 16 is viable. Compilation testing against both Java 16 and Java 17 are performed when pushed to GitHub.
 
-Note that both Maven and a JDK _may_ be provided, or be retrievable, by your IDE. Check your documentation, or use a
-search engine to find out.
-
-Don't have a JDK or Maven installed, and using an IDE that doesn't include either? Time to grab them!
+[maven]: https://maven.apache.org "Apache Maven"
+[oracle-openjdk]: https://jdk.java.net "Oracle OpenJDK Releases"
+[wiki-jdk]: https://en.wikipedia.org/wiki/Java_Development_Kit "Java Development Kit (Wikipedia)"
 
 ### Using SDKMAN!
 
-We recommend using [SDKMAN!][sdkman], a 3rd-party package manager, for aquiring development-related software.
-It runs on most Unix-like environments, such as Linux, FreeBSD, Solaris, and macOS. It even runs on Cygwin, and WSL2.
+One tool to help manage development tools that we recommend using is [SDKMAN!][sdkman], a 3rd-party package manager. It runs on most Unix-like environments, such as Linux, FreeBSD, Solaris, and macOS. It even runs on Cygwin, and WSL2.
 
-It can be used to manage both your Java and Maven installations, as well as other development tools.
-See [SDKMAN! Installation][sdk-inst] to install it on your system.
+It can be used to manage both your Java and Maven installations, as well as several other development tools. See [SDKMAN! Installation][sdk-inst] for installing it on your system.
 
 For convenience's sake, the following shell commands should be all you need for a usable environment after SKDMAN!'s
 installation. You will still need to download `git` manually or through a traditional package manager.
 
 ```bash
-# Show available Java distributions
+# Show available Java distributions, and denote installed versions
 sdk list java 
 
 # Install a specific Java distribution (examples, may be out of date)
-sdk install java 16.0.1.hs-adpt   ## Installs Adoptium/AdoptOpenJDK 16 for the HotSpot VM
-sdk install java 16.0.1.9.1-amzn  ## Installs Amazon's Corretto 16
-sdk install java 16.0.1.9.1-ms    ## Installs Microsoft's OpenJDK build (Minecraft-native)
-sdk install java 16.0.1-open      ## Installs Oracle OpenJDK 16 from Java.net
+sdk install java               ## Installs the SDKMAN! selected default. (_Eclipse Temurin_)
+sdk install java 17-open       ## Installs OpenJDK 17 from Java.net
+sdk install java 17.0.0-oracle ## Installs Oracle's Java Standard Edition JDK
 
 # You can install multiple java distributions. To switch to a specific one for your environment, use...
-sdk java use [version]            ## Useful for switching between vendors and/or versions
+sdk java use [version]
 
 
 # Installs Apache Maven
