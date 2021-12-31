@@ -4,11 +4,20 @@
 
 ## Attacking an Enemy
 
-To attack an enemy, you simply need to place a specific block (by default, an `OAK_FENCE`) in an enemy's plot. If successful, a war-flag will generate, and a "War Beacon" will appear in the sky above the center of the plot.
+To attack an enemy, you simply need to place a specific block (by default, an `OAK_FENCE`) in an enemy's plot where the proper conditions are met. If successful, a war-flag will generate, and a "War Beacon" will appear in the sky above the center of the plot.
 
-Each war-flag has multiple phases, with the flag and beacon changing material with each phase. Once the final phase expires, without the flag being destroyed, the plot you attacked becomes yours and the flag will disapear. By default, players can only intiate a single attack until their flag is distroyed.
+#### Typical conditions required to being a flag attack:
+- Your flagwar config.yml must have allow_attacks: true.
+- You must be in a world where war is allowed. (`/townyworld` will tell you if war is enabled in the world you're standing in.)
+- You must place your flag where there is no ceiling anywhere above. (It must be open sky.)
+- You and the other town must each have a nation, and those nations must consider each other enemies.
+- You and the defenders might have to have a specific number of people online in the town and or nation.
+- You might have to attack the plots on the edge of the town before you attack inwards.
+- You might have to pay money to place the flag.
 
-To protect the flag from defenders, you may choose to build arround it, but this may or may not be allowed by the server you play on. The best way to protect the flag is to keep defenders away through combat.
+Each war-flag has multiple phases, with the flag and beacon changing material with each phase. Once the final phase expires, without the flag being destroyed, the plot you attacked becomes yours and the flag will disappear. By default, players can only initiate a single attack until their flag is destroyed.
+
+To protect the flag from defenders, you may choose to build around it, but this may or may not be allowed by the server you play on. The best way to protect the flag is to keep defenders away through combat.
 
 ## Defending an Attack
 
