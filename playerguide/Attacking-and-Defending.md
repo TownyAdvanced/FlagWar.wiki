@@ -11,6 +11,7 @@ To attack an enemy, you simply need to place a specific block (by default, an `O
 - You must be in a world where war is allowed. (`/townyworld` will tell you if war is enabled in the world you're standing in.)
 - You must place your flag where there is no ceiling anywhere above. (It must be open sky.)
 - You and the other town must each have a nation, and those nations must consider each other enemies.
+- You and the other town must not be neutral/peaceful.
 - You and the defenders might have to have a specific number of people online in the town and or nation.
 - You might have to attack the plots on the edge of the town before you attack inwards.
 - You might have to pay money to place the flag.
