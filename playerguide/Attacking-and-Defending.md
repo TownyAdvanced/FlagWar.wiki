@@ -8,6 +8,7 @@ To attack an enemy, you simply need to place a specific block (by default, an `O
 
 #### Typical conditions required to being a flag attack:
 - Your flagwar config.yml must have allow_attacks: true.
+- You must not be a server OP.
 - You must be in a world where war is allowed. (`/townyworld` will tell you if war is enabled in the world you're standing in.)
 - You must place your flag where there is no ceiling anywhere above. (It must be open sky.)
 - You and the other town must each have a nation, and those nations must consider each other enemies.
